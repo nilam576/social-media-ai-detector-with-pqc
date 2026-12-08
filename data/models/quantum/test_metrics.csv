@@ -1,0 +1,6 @@
+Model,Type,Accuracy,F1_Score,Precision,Recall,AUC_ROC,Avg_Latency_ms
+PennyLane Hybrid — 4 Qubits (Experimental),Quantum-Classical,0.6167,0.7013,0.5745,0.9,0.78,115.4
+DeepQShield Lattice-Augmented ResNeXt,Classical Primary,0.9624,0.9697,0.968,0.9714,0.985,82.5
+ResNet-50 Forensic Baseline,Classical Baseline,0.9621,0.9697,0.965,0.9744,0.981,65.2
+EfficientNet-B4 Robust,Classical Baseline,0.951,0.958,0.952,0.9641,0.975,94.8
+ViT-B/16 Vision Transformer,Classical Baseline,0.956,0.9612,0.959,0.9634,0.979,142.1

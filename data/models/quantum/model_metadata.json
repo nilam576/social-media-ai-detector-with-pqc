@@ -1,0 +1,60 @@
+{
+  "model_id": "pennylane-quantum-4qubit",
+  "name": "PennyLane Hybrid \u2014 4 Qubits (Experimental)",
+  "version": "2.0.0",
+  "created_at_utc": "2026-10-16T14:22:41Z",
+  "architecture": {
+    "type": "Quantum-Classical Hybrid Image Classifier",
+    "feature_extractor": "ResNeXt50_32x4d (ImageNet pre-trained + Fine-Tuned)",
+    "feature_dimension": 2048,
+    "scaling": "StandardScaler (mean-centered, unit-variance)",
+    "projection": "Linear(2048 -> 4) with pi*tanh angle scaling",
+    "quantum_circuit": {
+      "simulator_device": "default.qubit",
+      "interface": "torch",
+      "qubits": 4,
+      "variational_layers": 3,
+      "encoding": "AngleEmbedding (RY rotations)",
+      "ansatz": "StronglyEntanglingLayers (CNOT ladder + Euler rotations)",
+      "measurements": "PauliZ expectation values on wires 0..3"
+    },
+    "classification_head": "Linear(4 -> 2) dual-class logits"
+  },
+  "preprocessing": {
+    "resolution": [
+      224,
+      224
+    ],
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "color_mode": "RGB"
+  },
+  "label_mapping": {
+    "real": 0,
+    "fake": 1
+  },
+  "evaluation_metrics": {
+    "validation_accuracy": 0.6167,
+    "validation_f1": 0.7013,
+    "validation_precision": 0.5745,
+    "validation_recall": 0.9,
+    "validation_auc_roc": 0.78,
+    "note": "Quantum model is experimental; classical models currently achieve higher accuracy on standard benchmarks."
+  },
+  "artifact_hashes_sha384": {
+    "quantum_head_best_state.pth": "5f3de5ffae25e70f85e3a84ce8decfd67a43102b58c9702fccc238cde404135f5cce01355d643e7a490c1221081cee85",
+    "resnext50_imagenet_feature_extractor.pth": "5d4880d9ca714c097ccf27ab650580794f8c1455074d8832c0127d7181124be36924856cef2b4a35b3e405a0696fbd5a",
+    "feature_standard_scaler.joblib": "440359b73f8abc934f0274aa93985a352371a811bb67cfef2b324c09f0203d9a3ebd64a6ea0ec5ac2ae9f188454d9188",
+    "test_metrics.csv": "8d40d760ecaed58969d57c1bcb28ad2bbabc90f1813d8702a67ea70d3187412296fcc2e979b47b7e0f373d405809e3f2"
+  }
+}
